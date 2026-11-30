@@ -61,6 +61,10 @@ method csv(:$filehandle = Nil
   return '';
 }
 
+method nb-actions {
+  return @.action.elems;
+}
+
 multi method addition(*@numbers --> Arithmetic::PaperAndPencil::Number) {
   return self.addition(numbers => @numbers, skip-zero => False);
 }
@@ -3209,6 +3213,10 @@ content of an already existing paper sheet.
 With a C<csv> keyword parameter, reads  a CSV file and creates a paper
 sheet containing the operations listed in this CSV file. The parameter
 is the CSV filename.
+
+=head2 nb-actions
+
+Gives the number of entries within the C<@action> attribute.
 
 =head2 csv
 

@@ -17,7 +17,7 @@
 use Test;
 use Arithmetic::PaperAndPencil;
 
-plan 5;
+plan 6;
 
 my Arithmetic::PaperAndPencil $operation;
 
@@ -26,6 +26,7 @@ $operation .= new(csv => $fname);
 my Str $ref = $fname.IO.slurp;
 $ref ~~ s:g/\h//;
 is($operation.csv, $ref);
+is($operation.nb-actions, 35);
 
 my $html = $operation.html(lang => 'fr', silent => False, level => 0);
 $ref = 't/data/06-mult-fr-talk.html'.IO.slurp;

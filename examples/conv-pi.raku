@@ -17,8 +17,8 @@ sub conv-pi(Int $b where 2 ≤ * ≤ 36, Int $scale-b) {
   my Str $pi-alpha = '314159265358979323846264338327950288419716939937510';
 
   my Int $scale10 = ($scale-b × log($b, 10)).ceiling;
-  if $scale10 > $pi-alpha.chars {
-    my Int $scale-max = ($pi-alpha.chars / log($b, 10)).floor;
+  if $scale10 + 1 > $pi-alpha.chars {
+    my Int $scale-max = ($pi-alpha.chars / log($b, 10)).floor - 1;
     die "Scale $scale-b to long, maximum allowed value $scale-max";
   }
   my Arithmetic::PaperAndPencil $operation  .= new;
