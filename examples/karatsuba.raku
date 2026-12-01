@@ -38,7 +38,69 @@ sub MAIN(
   <body>
   <h1 id='{$href-top}-b'>Multiplication $n1 × {$n2}</h1>
   <p>ALU: {$hardware-length} digit$plural in radix {$radix}</p>
+  <p>Notations: the factors are "a" and "b". They are split as:</p>
+  <p>   a = a<sub>1</sub> × 10<sup><var>n</var></sup> + a<sub>0</sub>
+  <br />b = b<sub>1</sub> × 10<sup><var>n</var></sup> + b<sub>0</sub></p>
+  <p>The naive method gives:</p>
+  <pre>
+    a × b =  10<sup>2<var>n</var></sup> × a<sub>1</sub> × b<sub>1</sub>
+           + 10<sup><var>n</var></sup> × (a<sub>1</sub> × b<sub>0</sub> + a<sub>0</sub> × b<sub>1</sub>)
+           + a<sub>0</sub> × b<sub>0</sub>
+  </pre>
   EOF
+  if $knuth {
+    print qq:to/EOF/;
+    <p>Knuth's variant of the Karatsuba method gives:</p>
+    <pre>
+      α = a<sub>1</sub> - a<sub>0</sub>
+      β = b<sub>0</sub> - b<sub>1</sub>
+      α × β = a<sub>1</sub> × b<sub>0</sub> + a<sub>0</sub> × b<sub>1</sub> - a<sub>1</sub> × b<sub>1</sub> - a<sub>0</sub> × b<sub>0</sub>
+      a × b =  10<sup>2<var>n</var></sup> × a<sub>1</sub> × b<sub>1</sub>
+             + 10<sup><var>n</var></sup> × (α × β + a<sub>1</sub> × b<sub>1</sub> + a<sub>0</sub> × b<sub>0</sub>)
+             + a<sub>0</sub> × b<sub>0</sub>
+    </pre>
+    <p>Yet, we use only positive numbers. The formula is implemented as:</p>
+    <pre>
+      α = abs(a<sub>1</sub> - a<sub>0</sub>)
+      β = abs(b<sub>0</sub> - b<sub>1</sub>)
+      a × b =  10<sup>2<var>n</var></sup> × a<sub>1</sub> × b<sub>1</sub>
+             + 10<sup><var>n</var></sup>  × a<sub>1</sub> × b<sub>1</sub>
+             + 10<sup><var>n</var></sup>  × a<sub>0</sub> × b<sub>0</sub>
+             + 10<sup><var>n</var></sup>  × α  × β if a<sub>1</sub> &gt; a<sub>0</sub> and b<sub>1</sub> &lt; b<sub>0</sub> or if a<sub>1</sub> &lt; a<sub>0</sub> and b<sub>1</sub> &gt; b<sub>0</sub>
+             - 10<sup><var>n</var></sup>  × α  × β if a<sub>1</sub> &gt; a<sub>0</sub> and b<sub>1</sub> &gt; b<sub>0</sub> or if a<sub>1</sub> &lt; a<sub>0</sub> and b<sub>1</sub> &lt; b<sub>0</sub>
+             + a<sub>0</sub> × b<sub>0</sub>
+    </pre>
+    EOF
+  }
+  else {
+    print qq:to/EOF/;
+    <p>The Karatsuba method gives:</p>
+    <pre>
+      α = a<sub>0</sub> + a<sub>1</sub>
+      β = b<sub>0</sub> + b<sub>1</sub>
+      α × β =  a<sub>1</sub> × b<sub>1</sub> + a<sub>1</sub> × b<sub>0</sub> + a<sub>0</sub> × b<sub>1</sub> + a<sub>0</sub> × b<sub>0</sub>
+      a × b =  10<sup>2<var>n</var></sup> × a<sub>1</sub> × b<sub>1</sub>
+             + 10<sup><var>n</var></sup> × (α × β - a<sub>1</sub> × b<sub>1</sub> - a<sub>0</sub> × b<sub>0</sub>)
+             + a<sub>0</sub> × b<sub>0</sub>
+    </pre>
+    <p>Since α may be greater than 10<sup><var>n</var></sup> (but less than 2 × 10<sup><var>n</var></sup>) and since the same may happen with β, we split these numbers:</p>
+    <pre>
+        α = α<sub>1</sub> × 10<sup><var>n</var></sup> + α<sub>0</sub>
+        β = β<sub>1</sub> × 10<sup><var>n</var></sup> + β<sub>0</sub>
+    </pre>
+    <p>With α<sub>1</sub> equal to 0 or 1 and β<sub>1</sub> equal to 0 or 1. By substituting the naive formula for α × β, the formula for a × b becomes:</p>
+    <pre>
+      a × b =  10<sup>3<var>n</var></sup>           if α<sub>1</sub> == 1 and β<sub>1</sub> == 1
+             + 10<sup>2<var>n</var></sup> × α<sub>0</sub>      if β<sub>1</sub> == 1
+             + 10<sup>2<var>n</var></sup> ×      β<sub>0</sub> if α<sub>1</sub> == 1
+             + 10<sup>2<var>n</var></sup> × a<sub>1</sub> × b<sub>1</sub>
+             + 10<sup><var>n</var></sup>  × α<sub>0</sub> × β<sub>0</sub>
+             - 10<sup><var>n</var></sup>  × a<sub>1</sub> × b<sub>1</sub>
+             - 10<sup><var>n</var></sup>  × a<sub>0</sub> × b<sub>0</sub>
+             +        a<sub>0</sub> × b<sub>0</sub>
+    </pre>
+    EOF
+  }
   my Arithmetic::PaperAndPencil::Number $result;
   $result = mult(a => Arithmetic::PaperAndPencil::Number.new(radix => $radix, value => $n1)
                , b => Arithmetic::PaperAndPencil::Number.new(radix => $radix, value => $n2)
