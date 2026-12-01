@@ -1,5 +1,7 @@
 Revision history for Arithmetic-PaperAndPencil
 
+0.0.3 released on...
+
 0.0.2 released on Tuesday, 2026-12-01
     - Direct output to file without needing an in-memory variable
     - output in LATEX + METAPOST
