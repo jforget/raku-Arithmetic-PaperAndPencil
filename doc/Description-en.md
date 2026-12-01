@@ -141,7 +141,7 @@ by a _n'_-digit number.
 The module  has two main classes.  The first one is  the number class,
 which simulates mental computation and  in which operations  have very
 strict limits.  For example,  multiplication in  allowed only  if both
-factors are single-digits numbers.
+factors are single-digit numbers.
 
 The  second  main  class  simulates  a   sheet  of  paper  (or  a  few
 sheets). The  main attribute of  this class is  a list of  actions, to
@@ -189,8 +189,9 @@ digits using the  well-known fraction 355/113, you  will have actually
 to compute 355_000_000 / 113 and insert a decimal point just after the
 leftmost digit.
 
-In the same fashion, negative numbers are avoided. In some rare cases,
-this requires a workaround.
+In the same fashion, negative numbers  are avoided. In some rare cases
+(Knuth's  variant of  the Karatsuba  multiplication), this  requires a
+workaround.
 
 Another  point. When  dividing  two numbers,  finding each  successive
 digits for the  quotient is a trial-and-error process.  Let us suppose
@@ -346,6 +347,13 @@ plain Raku `Int` values and they  are immune from the limits of mental
 computations, such as preventing the  multiplication of two numbers if
 one of them is a multi-digit number.
 
+The  confusion appears  in the  HTML produced  by the  example program
+`karatsuba.raku`. Suppose we  use radix 16. If the  HTML file displays
+"10<sup>10</sup>",  that  means  "decimal 16<sup>10</sup>",  that  is,
+1099511627776. This does neither means "decimal 16<sup>16</sup>", that
+is,  18446744073709551616  nor  "decimal  10<sup>10</sup>",  that  is,
+10000000000.
+
 Operations
 ==========
 
@@ -369,7 +377,7 @@ result is more compact.
 This `skip-zero` parameter is available for independant additions with
 any  radix, even  if its  purpose is  to shorten  radix-2 and  radix-3
 additions. For  the iron division, the  parameter is always on.  It is
-not  available   for  other  operations  with   an  embedded  division
+not  available   for  other  operations  with   an  embedded  addition
 (multiplication and its variants, radix conversion, etc).
 
 Subtraction
@@ -453,7 +461,8 @@ then "write 7, carry 6".
 What happens? The input data to the subtraction are:
 
 * a high number, with a single digit (1 in this example), or maybe you
-would interpret it as a partially known number, "?1",
+would interpret  it as a  partially known number, "`qr/\d1/`"  in Perl
+syntax,
 
 * a low number, with one or two digits (54 in this example).
 
@@ -2940,6 +2949,12 @@ only the  ray of positive numbers.  And there is the  balanced ternary
 system, a system with radix 3, but instead of digits `0`, `1` and `2`,
 this system uses digits `0`, `1` and "`1`-overbar" (or $\overline{1}$), with a negative
 value. This system is presented by D.E. Knuth on pages 190 to 192.
+
+The `karatsuba.raku` program allows you in  some way to use radix 256.
+You   have   to   ask   for   radix   16   and   add   the   parameter
+`--hardware-length=2`. So number `127.0.0.1` will appear as `7F000001`
+and number  `192.168.1.1` will  appear as `C0A80101`,  two hexadecimal
+digits per radix-256 digit.
 
 A last remark.  Usually, when digits and upper-case  letters are mixed
 in a system, we leave out letters  "O" and "I", because they look very

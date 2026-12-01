@@ -38,6 +38,15 @@ sub MAIN(
   <body>
   <h1 id='{$href-top}-b'>Multiplication $n1 × {$n2}</h1>
   <p>ALU: {$hardware-length} digit$plural in radix {$radix}</p>
+  EOF
+  if $radix != 10 {
+    print qq:to/EOF/;
+    <p>If this file, numbers are printed in radix $radix. There is an exception.
+    When using a power of 10, the exponent is in decimal. Thus, if you read "10<sup>11</sup>",
+    this means "decimal {$radix}<sup>11</sup>". not "decimal {$radix}<sup>{$radix + 1}</sup>".</p>
+    EOF
+  }
+  print qq:to/EOF/;
   <p>Notations: the factors are "a" and "b". They are split as:</p>
   <p>   a = a<sub>1</sub> × 10<sup><var>n</var></sup> + a<sub>0</sub>
   <br />b = b<sub>1</sub> × 10<sup><var>n</var></sup> + b<sub>0</sub></p>

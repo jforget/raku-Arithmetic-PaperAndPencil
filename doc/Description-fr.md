@@ -350,6 +350,14 @@ sont simplement des  `Int` natifs de Raku, ils ne  sont pas soumis aux
 limites  du calcul  mental, comme  l'impossibilité de  multiplier deux
 nombres si l'un des deux a plusieurs chiffres.
 
+Cette confusion  peut se manifester  en particulier dans  les fichiers
+HTML produits  par le programme d'exemple  `karatsuba.raku`. Supposons
+que  nous  ayons demandé  une  multiplication  en hexadécimal.  Si  le
+fichier  HTML   affiche  "10<sup>10</sup>",  cela   signifie  "décimal
+16<sup>10</sup>", soit,  1099511627776. Cela ne signifie  pas "décimal
+16<sup>16</sup>",   c'est-à-dire,  18446744073709551616   ni  "décimal
+10<sup>10</sup>" qui vaut 10000000000.
+
 Opérations
 ==========
 
@@ -458,8 +466,9 @@ reste 7 ») et « je pose 7, je retiens 6 »
 Que  se  passe-t-il   en  réalité ?  Les  données  en   entrée  de  la
 soustraction sont :
 
-* un nombre « haut » à un seul chiffre (1 dans l'exemple), que vous
-pouvez interpréter comme un nombre partiellement connu « ?1 »,
+* un nombre  « haut » à un seul  chiffre (1 dans l'exemple),  que vous
+pouvez interpréter comme un  nombre partiellement connu "`qr/\d1/`" en
+syntaxe Perl,
 
 * un nombre « bas » à un ou deux chiffres (54 dans l'exemple).
 
@@ -3022,6 +3031,13 @@ positifs. Et il y a le  système ternaire équilibré, un système en base
 3, mais utilisant  les chiffres `0`, `1` et  « `1`-barre » (ou $\overline{1}$), ce dernier
 ayant une valeur négative (système présenté par D.E. Knuth pages 190 à
 192).
+
+Le  programme `karatsuba.raku`  vous permet,  d'une certaine  manière,
+d'utiliser la  base 256.  Il faut  demander la base  16 et  ajouter le
+paramètre  `--hardware-length=2`.  Ainsi,  le nombre  `127.0.0.1`  est
+renseigné sous la forme `7F000001`  et le nombre `192.168.1.1` sous la
+forme `C0A80101`,  à raison de  deux chiffres hexadécimaux en  lieu et
+place d'un « chiffre » de base 256.
 
 Une  dernière  remarque.  Habituellement,  lorsque  l'on  mélange  les
 lettres majuscules et  les chiffres, on omet  délibérément les lettres
